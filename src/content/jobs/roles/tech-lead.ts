@@ -1,0 +1,82 @@
+import { defineJob } from "../shared";
+
+export default defineJob({
+  open: true,
+  order: 110,
+  slug: "tech-lead",
+  title: "Tech Lead",
+  department: "Engineering",
+  team: "Platform",
+  location: "Remote (Global)",
+  type: "Full-time / Part-time",
+  techStack: [
+    "Node.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Redis",
+    "ethers.js",
+    "Docker",
+    "Kubernetes",
+    "AWS / GCP",
+  ],
+  successLooksLike: [
+    "Stable and scalable backend systems in production",
+    "Clear and consistent architecture across services",
+    "Reduced production issues and improved system reliability",
+    "Strong engineering culture and code quality",
+    "Efficient collaboration between backend and blockchain teams",
+  ],
+  hiringProcess: [
+    "Application review",
+    "Technical discussion (system design + backend architecture)",
+    "Leadership interview (technical + team execution)",
+    "Final discussion",
+  ],
+  howToApply: [
+    "Resume or LinkedIn",
+    "GitHub profile (required)",
+    "Examples of backend systems or architecture work",
+  ],
+  sourceUrl: "https://rwa-jd.notion.site/Tech-Lead-35303938ce4281a1a509d1fdcd9717b1",
+  summary: "Lead architecture and engineering execution across backend and blockchain-integrated systems.",
+  about: "We are hiring a Tech Lead to lead architecture, engineering execution, and technical direction across backend and blockchain-integrated systems. You will be responsible for ensuring scalable, secure, and production-ready backend systems, while guiding a team of engineers and maintaining high engineering standards. This is a hands-on leadership role (you still code).",
+  
+responsibilities: [
+  "Lead backend architecture and system design for blockchain-based products",
+  "Oversee development of scalable backend services using Node.js/TypeScript or equivalent technologies",
+  "Lead integration with blockchain networks, smart contracts, and Web3 APIs",
+  "Design secure and reliable APIs, services, and data models",
+  "Review code and enforce engineering, security, and performance standards",
+  "Coordinate backend development across engineering workstreams",
+  "Work closely with blockchain engineers, frontend developers, and product teams",
+  "Define technical standards for testing, CI/CD, and architecture patterns",
+  "Identify technical risks and resolve complex engineering challenges",
+  "Mentor engineers and improve team execution quality",
+  "Participate in technical hiring and engineering interviews",
+],
+
+requirements: [
+  "5+ years of backend engineering experience",
+  "2+ years of hands-on blockchain / Web3 development experience",
+  "Strong expertise in Node.js and TypeScript or equivalent backend technologies",
+  "Proven experience leading engineering teams or technical projects",
+  "Strong system design, software architecture, and problem-solving skills",
+  "Solid understanding of blockchain architecture, Ethereum, and EVM-compatible networks",
+  "Hands-on experience integrating smart contracts and blockchain APIs",
+  "Experience with ethers.js, viem, Web3.js, or equivalent libraries",
+  "Experience with PostgreSQL, Redis, and scalable backend systems",
+  "Strong understanding of REST APIs and/or GraphQL",
+  "Experience with distributed systems, external integrations, and microservices",
+  "Strong coding fundamentals and ability to review production code",
+],
+
+niceToHave: [
+  "Solidity and smart contract development experience",
+  "Experience with RWA tokenization, DeFi, or fintech platforms",
+  "Experience with event-driven architectures and blockchain indexing",
+  "Familiarity with AWS / GCP, Docker, and Kubernetes",
+  "Experience with high-scale production systems",
+  "Experience building and scaling engineering teams",
+],
+
+});

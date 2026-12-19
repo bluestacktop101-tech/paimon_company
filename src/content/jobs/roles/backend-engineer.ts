@@ -1,0 +1,70 @@
+import { defineJob } from "../shared";
+
+export default defineJob({
+  open: true,
+  order: 40,
+  slug: "backend-engineer",
+  title: "Senior Backend Engineer",
+  department: "Engineering",
+  team: "Backend",
+  location: "Remote",
+  type: "Full-time / Part-time",
+  stage: "Senior",
+  summary:
+    "Build reliable services that connect product workflows, blockchain events and financial records.",
+  about:
+    "Paimon Finance Tech is the technology and engineering team behind Paimon Finance. We design, secure, and scale the protocol, products, and infrastructure that bring private markets on-chain, including private credit, fund interests, and private-company equity. This role builds reliable services that connect product workflows, blockchain events and financial records.",
+  responsibilities: [
+    "Design and maintain backend services and APIs",
+    "Develop reliable transaction and event processing",
+    "Maintain data models and reconciliation workflows",
+    "Implement authentication and authorization",
+    "Improve service performance and observability",
+    "Write automated integration tests",
+    "Participate in incident investigation and code reviews",
+    "Collaborate with protocol and frontend teams",
+  ],
+  requirements: [
+    "5+ years of backend engineering experience",
+    "Strong proficiency in at least one backend language",
+    "Experience designing production APIs and distributed services",
+    "Strong SQL and transactional data modeling skills",
+    "Understanding of queues, retries and idempotency",
+    "Experience with automated testing and monitoring",
+    "Strong communication and debugging skills",
+  ],
+  niceToHave: [
+    "Blockchain RPC and indexing experience",
+    "Financial ledger or payment systems",
+    "Event-driven architecture",
+    "Experience with cloud infrastructure",
+  ],
+  techStack: [
+    "Go",
+    "Python",
+    "TypeScript",
+    "Java",
+    "PostgreSQL",
+    "Queues",
+    "REST APIs",
+    "RPC",
+    "Containers",
+  ],
+  benefits: [
+    "Opportunity to contribute to Paimon Finance from its foundational development stage",
+    "Meaningful ownership of engineering decisions within your discipline",
+    "Challenging work across RWA and distributed financial infrastructure",
+    "Remote collaboration with a multidisciplinary engineering team",
+    "Opportunities for long-term professional growth",
+  ],
+  hiringProcess: [
+    "Application review",
+    "Shortlisted candidates receive product documentation and technical evaluation details",
+  ],
+  howToApply: [
+    "Updated CV or professional profile",
+    "Portfolio or GitHub profile, where available",
+    "Examples of previous work",
+    "Availability and preferred engagement arrangement",
+  ],
+});

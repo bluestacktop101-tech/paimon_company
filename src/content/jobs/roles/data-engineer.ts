@@ -1,0 +1,82 @@
+import { defineJob } from "../shared";
+
+export default defineJob({
+  open: true,
+  order: 170,
+  slug: "data-engineer",
+  title: "Data Engineer",
+  department: "Data",
+  team: "Data",
+  location: "Remote (Global)",
+  type: "Full-time / Part-time",
+  techStack: [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "Kafka",
+    "AWS / GCP",
+    "ETL / ELT",
+  ],
+  successLooksLike: [
+    "Reliable and scalable data pipelines in production",
+    "High-quality and accessible data across teams",
+    "Efficient reporting and analytics infrastructure",
+    "Optimized data processing and storage systems",
+    "Strong collaboration between engineering and business teams",
+  ],
+  hiringProcess: [
+    "Application review",
+    "Technical screening (SQL and data engineering discussion)",
+    "Practical exercise or architecture review",
+    "Final discussion",
+  ],
+  howToApply: [
+    "Resume or LinkedIn",
+    "GitHub profile or project portfolio (preferred)",
+    "Examples of data pipelines, platforms, or engineering projects",
+  ],
+  sourceUrl: "https://rwa-jd.notion.site/Data-Engineer-37503938ce4280b0aba7c8ae0015e284",
+  summary: "Design scalable data pipelines and analytics infrastructure.",
+  about: "We are hiring a Data Engineer to design, build, and maintain scalable data pipelines and analytics infrastructure. You will work closely with product, engineering, and business teams to ensure reliable data collection, processing, storage, and reporting across multiple products and systems. This is a hands-on engineering role focused on data architecture, ETL pipelines, and analytics infrastructure.",
+  
+responsibilities: [
+  "Design and build scalable data pipelines for blockchain and Web3 applications",
+  "Develop ETL/ELT workflows to extract and process on-chain and off-chain data",
+  "Integrate data from blockchain networks, smart contracts, APIs, and external services",
+  "Build and maintain blockchain data indexing and processing systems",
+  "Process blockchain transactions, events, blocks, and token activity",
+  "Ensure data quality, consistency, accuracy, and reliability",
+  "Optimize data pipelines for performance, scalability, and high-volume processing",
+  "Develop data models supporting analytics, reporting, and business intelligence",
+  "Collaborate with blockchain, backend, product, and analytics teams",
+  "Monitor and troubleshoot data infrastructure and pipeline issues",
+  "Document data models, pipelines, and architecture decisions",
+],
+
+requirements: [
+  "3+ years of experience in data engineering",
+  "Hands-on experience working with blockchain or Web3 data",
+  "Strong SQL and database design skills",
+  "Experience building ETL/ELT pipelines",
+  "Experience with Python or similar data processing languages",
+  "Understanding of blockchain architecture, transactions, blocks, and smart contract events",
+  "Experience extracting and processing data from Ethereum or EVM-compatible networks",
+  "Experience with blockchain RPC APIs, event logs, and on-chain data indexing",
+  "Understanding of data modeling, data warehousing, and distributed systems",
+  "Experience working with large datasets and high-volume data processing",
+  "Strong problem-solving and analytical skills",
+],
+
+niceToHave: [
+  "Experience with blockchain indexing tools such as The Graph or custom indexers",
+  "Experience with Kafka, streaming systems, or event-driven architectures",
+  "Knowledge of PostgreSQL, MongoDB, Redis, or analytical databases",
+  "Experience with cloud platforms (AWS, GCP, Azure)",
+  "Experience processing token, NFT, DeFi, or RWA-related data",
+  "Knowledge of analytics and BI platforms",
+  "Exposure to machine learning data pipelines",
+],
+
+});
