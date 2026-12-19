@@ -38,7 +38,7 @@ npm start
 ## Careers and Supabase
 
 1. Create a Supabase project, or reuse the project already named in `.env.local`.
-2. Run `supabase/setup.sql` in the Supabase SQL editor.
+2. Run `supabase/setup.sql` in the Supabase SQL editor. This creates `paimon_career_applications`.
 3. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET`.
 4. Restart the Next.js server, then open `/admin` and sign in with `ADMIN_PASSWORD`.
 

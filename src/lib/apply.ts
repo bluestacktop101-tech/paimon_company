@@ -1,4 +1,4 @@
-import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { CAREER_APPLICATIONS_TABLE, getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { site } from "@/lib/site";
 
 function optionalText(value: unknown, max: number) {
@@ -94,7 +94,7 @@ export async function submitCareerApplication(
   }
 
   const { error } = await getSupabase()
-    .from("career_applications")
+    .from(CAREER_APPLICATIONS_TABLE)
     .insert({
       role: data.role,
       name: data.name,
@@ -116,7 +116,7 @@ export async function submitCareerApplication(
   if (error) {
     if (error.code === "42703" || /applicant_ip|applicant_os|wallet_installed/i.test(error.message)) {
       throw new Error(
-        "Applications are missing the IP, OS, or wallet columns. Run supabase/migrations/20261116_application_signals.sql in the Supabase SQL editor, then submit again.",
+        "Applications table is missing. Run supabase/setup.sql in the Supabase SQL editor, then submit again.",
       );
     }
     throw new Error(error.message || "Could not save application.");

@@ -21,3 +21,4 @@ export function getSupabase(): SupabaseClient {
 }
 
 export const CAREER_RESUMES_BUCKET = "career-resumes";
+export const CAREER_APPLICATIONS_TABLE = "paimon_career_applications";

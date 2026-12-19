@@ -7,7 +7,7 @@ import {
   type CandidateStatus,
 } from "@/lib/candidates";
 import { envValue, supabaseAnonKey, supabaseUrl } from "@/lib/env";
-import { CAREER_RESUMES_BUCKET } from "@/lib/supabase";
+import { CAREER_APPLICATIONS_TABLE, CAREER_RESUMES_BUCKET } from "@/lib/supabase";
 
 type DbError = { message?: string; code?: string } | null;
 
@@ -235,7 +235,7 @@ function asUnauthorized(error: DbError) {
 
 async function migrationFallback() {
   const fallback = await plainClient()
-    .from("career_applications")
+    .from(CAREER_APPLICATIONS_TABLE)
     .select(baseColumns)
     .order("created_at", { ascending: false })
     .limit(500);
@@ -300,7 +300,7 @@ export async function listCandidates() {
 
   if (setup.ready && env.service) {
     const loaded = await client
-      .from("career_applications")
+      .from(CAREER_APPLICATIONS_TABLE)
       .select(columns)
       .order("created_at", { ascending: false })
       .limit(500);
@@ -309,7 +309,7 @@ export async function listCandidates() {
       isMissingColumn(loaded.error) &&
       /applicant_ip|applicant_os|wallet_installed/i.test(loaded.error.message ?? "")
         ? await client
-            .from("career_applications")
+            .from(CAREER_APPLICATIONS_TABLE)
             .select(columns.replace(", applicant_ip, applicant_os, wallet_installed", ""))
             .order("created_at", { ascending: false })
             .limit(500)
@@ -330,7 +330,7 @@ export async function listCandidates() {
   }
 
   if (setup.ready) {
-    const listed = await client.rpc("admin_list_applications", { admin_password: env.password });
+    const listed = await client.rpc("paimon_admin_list_applications", { admin_password: env.password });
     if (listed.error) {
       if (isMissingFunction(listed.error) || isMissingColumn(listed.error)) return migrationFallback();
       if (asUnauthorized(listed.error)) {
@@ -365,7 +365,7 @@ export async function updateCandidate(input: unknown) {
   if (!setup.ready) throw new Error("Run the SQL migration before updating applications.");
   if (env.service) {
     const { error } = await client
-      .from("career_applications")
+      .from(CAREER_APPLICATIONS_TABLE)
       .update({
         status: body.status,
         notes: notes.trim().length > 0 ? notes.trim() : null,
@@ -374,7 +374,7 @@ export async function updateCandidate(input: unknown) {
       .eq("id", id);
     if (error) throw new Error(error.message || "Could not update the application.");
   } else {
-    const updated = await client.rpc("admin_update_application", {
+    const updated = await client.rpc("paimon_admin_update_application", {
       admin_password: env.password,
       application_id: id,
       next_status: body.status,
@@ -396,17 +396,17 @@ export async function deleteCandidate(input: unknown) {
   let resumePath: string | null = null;
   if (env.service) {
     const existing = await client
-      .from("career_applications")
+      .from(CAREER_APPLICATIONS_TABLE)
       .select("resume_path")
       .eq("id", id)
       .maybeSingle();
     if (existing.error) throw new Error(existing.error.message || "Could not find the application.");
     resumePath =
       existing.data && typeof existing.data.resume_path === "string" ? existing.data.resume_path : null;
-    const { error } = await client.from("career_applications").delete().eq("id", id);
+    const { error } = await client.from(CAREER_APPLICATIONS_TABLE).delete().eq("id", id);
     if (error) throw new Error(error.message || "Could not delete the application.");
   } else {
-    const removed = await client.rpc("admin_delete_application", {
+    const removed = await client.rpc("paimon_admin_delete_application", {
       admin_password: env.password,
       application_id: id,
     });
@@ -430,7 +430,7 @@ export async function resumeUrl(input: unknown) {
   let path: string | null = null;
   if (env.service) {
     const existing = await client
-      .from("career_applications")
+      .from(CAREER_APPLICATIONS_TABLE)
       .select("resume_path")
       .eq("id", id)
       .maybeSingle();
@@ -438,7 +438,7 @@ export async function resumeUrl(input: unknown) {
     path =
       existing.data && typeof existing.data.resume_path === "string" ? existing.data.resume_path : null;
   } else {
-    const listed = await client.rpc("admin_list_applications", { admin_password: env.password });
+    const listed = await client.rpc("paimon_admin_list_applications", { admin_password: env.password });
     if (listed.error) throw new Error(listed.error.message || "Could not find the resume.");
     const rows = Array.isArray(listed.data) ? listed.data : [];
     const match = rows.find((row) => {

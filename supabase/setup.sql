@@ -1,10 +1,11 @@
--- Create career_applications on THIS project (must match NEXT_PUBLIC_SUPABASE_URL):
+-- Create paimon_career_applications on THIS project (must match NEXT_PUBLIC_SUPABASE_URL):
 -- the Supabase SQL editor for this project
 --
--- After running: Table Editor should show career_applications.
+-- After running: Table Editor should show paimon_career_applications.
 -- If API still says "schema cache", wait ~10s or Dashboard → Settings → API → Reload schema.
+-- This setup leaves public.career_applications unchanged.
 
-create table if not exists public.career_applications (
+create table if not exists public.paimon_career_applications (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   role text,
@@ -18,23 +19,39 @@ create table if not exists public.career_applications (
   phone text,
   telegram text,
   cover_letter text,
-  blockchain_project text
+  blockchain_project text,
+  status text not null default 'new',
+  notes text,
+  updated_at timestamptz not null default now(),
+  applicant_ip text,
+  applicant_os text,
+  wallet_installed boolean
 );
 
-create index if not exists career_applications_created_at_idx
-  on public.career_applications (created_at desc);
+create index if not exists paimon_career_applications_created_at_idx
+  on public.paimon_career_applications (created_at desc);
 
-create index if not exists career_applications_email_idx
-  on public.career_applications (email);
+create index if not exists paimon_career_applications_email_idx
+  on public.paimon_career_applications (email);
 
-alter table public.career_applications enable row level security;
+create index if not exists paimon_career_applications_status_idx
+  on public.paimon_career_applications (status);
+
+alter table public.paimon_career_applications
+  drop constraint if exists paimon_career_applications_status_check;
+
+alter table public.paimon_career_applications
+  add constraint paimon_career_applications_status_check
+  check (status in ('new', 'reviewing', 'interview', 'offer', 'hired', 'rejected'));
+
+alter table public.paimon_career_applications enable row level security;
 
 grant usage on schema public to anon, authenticated;
-grant insert on table public.career_applications to anon, authenticated;
+grant insert on table public.paimon_career_applications to anon, authenticated;
 
-drop policy if exists "Anyone can submit career applications" on public.career_applications;
-create policy "Anyone can submit career applications"
-  on public.career_applications
+drop policy if exists "Anyone can submit paimon career applications" on public.paimon_career_applications;
+create policy "Anyone can submit paimon career applications"
+  on public.paimon_career_applications
   for insert
   to anon, authenticated
   with check (true);
@@ -63,32 +80,11 @@ create policy "Anyone can upload career resumes"
   to anon, authenticated
   with check (bucket_id = 'career-resumes');
 
-notify pgrst, 'reload schema';
-
-
--- Let the /admin page read and update career applications.
--- Run once in the Supabase SQL editor:
--- the Supabase SQL editor for this project
---
+-- Let the /admin page read and update Paimon career applications.
 -- Then open /admin and sign in. The first successful sign-in stores the
 -- password hash from ADMIN_PASSWORD. Until that happens, nobody can read rows.
 
 create extension if not exists pgcrypto with schema extensions;
-
-alter table public.career_applications
-  add column if not exists status text not null default 'new',
-  add column if not exists notes text,
-  add column if not exists updated_at timestamptz not null default now();
-
-alter table public.career_applications
-  drop constraint if exists career_applications_status_check;
-
-alter table public.career_applications
-  add constraint career_applications_status_check
-  check (status in ('new', 'reviewing', 'interview', 'offer', 'hired', 'rejected'));
-
-create index if not exists career_applications_status_idx
-  on public.career_applications (status);
 
 create table if not exists public.admin_credentials (
   id int primary key check (id = 1),
@@ -175,8 +171,8 @@ begin
 end;
 $$;
 
-create or replace function public.admin_list_applications(admin_password text)
-returns setof public.career_applications
+create or replace function public.paimon_admin_list_applications(admin_password text)
+returns setof public.paimon_career_applications
 language plpgsql
 security definer
 set search_path = public
@@ -188,13 +184,13 @@ begin
 
   return query
     select *
-    from public.career_applications
+    from public.paimon_career_applications
     order by created_at desc
     limit 500;
 end;
 $$;
 
-create or replace function public.admin_update_application(
+create or replace function public.paimon_admin_update_application(
   admin_password text,
   application_id uuid,
   next_status text,
@@ -213,7 +209,7 @@ begin
     raise exception 'unknown status';
   end if;
 
-  update public.career_applications
+  update public.paimon_career_applications
   set
     status = next_status,
     notes = nullif(btrim(next_notes), ''),
@@ -222,7 +218,7 @@ begin
 end;
 $$;
 
-create or replace function public.admin_delete_application(
+create or replace function public.paimon_admin_delete_application(
   admin_password text,
   application_id uuid
 )
@@ -239,10 +235,10 @@ begin
   end if;
 
   select resume_path into stored_path
-  from public.career_applications
+  from public.paimon_career_applications
   where id = application_id;
 
-  delete from public.career_applications
+  delete from public.paimon_career_applications
   where id = application_id;
 
   return stored_path;
@@ -253,36 +249,36 @@ revoke all on function public.is_career_admin() from public;
 revoke all on function public.admin_is_configured() from public;
 revoke all on function public.bootstrap_admin_password(text) from public;
 revoke all on function public.admin_password_matches(text) from public, anon, authenticated;
-revoke all on function public.admin_list_applications(text) from public;
-revoke all on function public.admin_update_application(text, uuid, text, text) from public;
-revoke all on function public.admin_delete_application(text, uuid) from public;
+revoke all on function public.paimon_admin_list_applications(text) from public;
+revoke all on function public.paimon_admin_update_application(text, uuid, text, text) from public;
+revoke all on function public.paimon_admin_delete_application(text, uuid) from public;
 grant execute on function public.is_career_admin() to anon, authenticated;
 grant execute on function public.admin_is_configured() to anon, authenticated;
 grant execute on function public.bootstrap_admin_password(text) to anon, authenticated;
-grant execute on function public.admin_list_applications(text) to anon, authenticated;
-grant execute on function public.admin_update_application(text, uuid, text, text) to anon, authenticated;
-grant execute on function public.admin_delete_application(text, uuid) to anon, authenticated;
+grant execute on function public.paimon_admin_list_applications(text) to anon, authenticated;
+grant execute on function public.paimon_admin_update_application(text, uuid, text, text) to anon, authenticated;
+grant execute on function public.paimon_admin_delete_application(text, uuid) to anon, authenticated;
 
-grant select, update, delete on table public.career_applications to anon, authenticated;
+grant select, update, delete on table public.paimon_career_applications to anon, authenticated;
 
-drop policy if exists "Admins can read career applications" on public.career_applications;
-create policy "Admins can read career applications"
-  on public.career_applications
+drop policy if exists "Admins can read paimon career applications" on public.paimon_career_applications;
+create policy "Admins can read paimon career applications"
+  on public.paimon_career_applications
   for select
   to anon, authenticated
   using (public.is_career_admin());
 
-drop policy if exists "Admins can update career applications" on public.career_applications;
-create policy "Admins can update career applications"
-  on public.career_applications
+drop policy if exists "Admins can update paimon career applications" on public.paimon_career_applications;
+create policy "Admins can update paimon career applications"
+  on public.paimon_career_applications
   for update
   to anon, authenticated
   using (public.is_career_admin())
   with check (public.is_career_admin());
 
-drop policy if exists "Admins can delete career applications" on public.career_applications;
-create policy "Admins can delete career applications"
-  on public.career_applications
+drop policy if exists "Admins can delete paimon career applications" on public.paimon_career_applications;
+create policy "Admins can delete paimon career applications"
+  on public.paimon_career_applications
   for delete
   to anon, authenticated
   using (public.is_career_admin());
@@ -300,22 +296,5 @@ create policy "Admins can delete career resumes"
   for delete
   to anon, authenticated
   using (bucket_id = 'career-resumes' and public.is_career_admin());
-
-alter table public.career_applications
-  add column if not exists applicant_ip text,
-  add column if not exists applicant_os text,
-  add column if not exists wallet_installed boolean;
-
-notify pgrst, 'reload schema';
-
-
--- Save the applicant IP, operating system, and wallet-extension flag on each career application.
--- Run in the Supabase SQL editor:
--- the Supabase SQL editor for this project
-
-alter table public.career_applications
-  add column if not exists applicant_ip text,
-  add column if not exists applicant_os text,
-  add column if not exists wallet_installed boolean;
 
 notify pgrst, 'reload schema';
